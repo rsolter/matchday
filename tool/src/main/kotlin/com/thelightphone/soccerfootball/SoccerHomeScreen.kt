@@ -1,5 +1,10 @@
 package com.thelightphone.soccerfootball
 
+// R is explicitly imported because this file's Kotlin package (com.thelightphone.soccerfootball,
+// unchanged) no longer matches AGP's namespace (com.rsolter.matchday, derived from lighttool.toml's
+// tool.id) — the two were the same string before the Tool ID rename, so R was resolvable without
+// an import. Only this file references R directly (rememberSoccerBarIconPainter's two drawable ids).
+import com.rsolter.matchday.R
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
