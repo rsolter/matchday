@@ -15,9 +15,12 @@ sealed interface LightBarButton {
     val onClick: (() -> Unit)?
     val contentDescription: String?
 
+    val enabled: Boolean
+
     data class Text(
         val text: String,
         override val contentDescription: String? = null,
+        override val enabled: Boolean = true,
         override val onClick: (() -> Unit)?,
     ) : LightBarButton
 
@@ -31,6 +34,7 @@ sealed interface LightBarButton {
         override val onClick: (() -> Unit)?,
         override val contentDescription: String? = null,
         val sizeUnits: Float = LightBarButtonDefaults.ICON_SIZE_UNITS,
+        override val enabled: Boolean = true
     ) : LightBarButton
 
     /**
@@ -41,19 +45,7 @@ sealed interface LightBarButton {
         override val onClick: (() -> Unit)?,
         override val contentDescription: String? = icon.name,
         val sizeUnits: Float = LightBarButtonDefaults.ICON_SIZE_UNITS,
-    ) : LightBarButton
-
-    /**
-     * An arbitrary composable in an icon-sized slot — for a button whose "icon" needs something
-     * [LightIcons]' flat vector drawables can't do, e.g. live text (a real font, rather than a
-     * glyph traced into a fixed vector path). [content] is drawn centered in a
-     * [sizeUnits]x[sizeUnits] box, same footprint as [LightIcon]/[Icon] above.
-     */
-    data class Custom(
-        override val onClick: (() -> Unit)?,
-        override val contentDescription: String? = null,
-        val sizeUnits: Float = LightBarButtonDefaults.ICON_SIZE_UNITS,
-        val content: @Composable () -> Unit,
+        override val enabled: Boolean = true
     ) : LightBarButton
 }
 
@@ -84,7 +76,9 @@ internal fun LightBarButtonView(
     }
 
     val baseModifier = Modifier.let { modifier ->
-        if (button.onClick != null) modifier.lightClickable { button.onClick?.invoke() } else modifier
+        if (button.onClick != null) {
+            modifier.lightClickable(enabled = button.enabled) { button.onClick?.invoke() }
+        } else modifier
     }
 
     when (button) {
@@ -98,6 +92,7 @@ internal fun LightBarButtonView(
                     variant = textVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    lighten = !button.enabled
                 )
             }
         }
@@ -119,15 +114,6 @@ internal fun LightBarButtonView(
                 modifier = baseModifier,
                 contentDescription = button.contentDescription,
             )
-        }
-
-        is LightBarButton.Custom -> {
-            Box(
-                modifier = baseModifier.size(button.sizeUnits.gridUnitsAsDp()),
-                contentAlignment = Alignment.Center,
-            ) {
-                button.content()
-            }
         }
     }
 }

@@ -234,14 +234,6 @@ object LightIcons {
         name = "list",
         drawableResource = R.drawable.ic_list_white,
     )
-    object NUMBERED_LIST : LightIconConfiguration(
-        name = "numbered list",
-        drawableResource = R.drawable.ic_numbered_list_white,
-    )
-    object CALENDAR : LightIconConfiguration(
-        name = "calendar",
-        drawableResource = R.drawable.ic_calendar_white,
-    )
     object LOOP : LightIconConfiguration(
         name = "loop",
         drawableResource = R.drawable.ic_loop_white,
