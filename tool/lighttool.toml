@@ -1,5 +1,5 @@
 [tool]
-id          = "com.thelightphone.soccerfootball"
+id          = "com.rsolter.matchday"
 label       = "Matchday"
 versionCode = 21
 versionName = "1.6.10"
