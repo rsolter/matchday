@@ -1,8 +1,8 @@
 [tool]
 id          = "com.rsolter.matchday"
 label       = "Matchday"
-versionCode = 21
-versionName = "1.6.10"
+versionCode = 22
+versionName = "1.6.11"
 permissions  = ["android.permission.INTERNET"]
 capabilities = []
 # "com.lightos" for a real Light Phone III (and the Light tool library);

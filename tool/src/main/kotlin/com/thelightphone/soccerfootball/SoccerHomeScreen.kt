@@ -1216,7 +1216,7 @@ private fun LeaguesRow(leagueNames: List<String>, onClick: () -> Unit) {
 // kept in sync by hand with tool/lighttool.toml's versionName on every release, same manual-sync
 // discipline this codebase already uses elsewhere (e.g. SCHEDULE_PAST_DAYS/SCHEDULE_FUTURE_DAYS's
 // own doc comment in SoccerViewModel.kt).
-private const val MATCHDAY_VERSION_NAME = "1.6.10"
+private const val MATCHDAY_VERSION_NAME = "1.6.11"
 
 @Composable
 private fun AttributionContent(onBack: () -> Unit) {
